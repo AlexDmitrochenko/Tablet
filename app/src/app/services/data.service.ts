@@ -21,15 +21,15 @@ export class DataService {
       )
   }
 
-
+    // private convertToDate(dateString: string): Date | null вот так лучше писать чтобы понимать и null может вернуть
   private convertToDate(dateString: string): Date {
-    if (!dateString) return null as any;
+    if (!dateString) return null as any; // Зачем тут any добавил?
     const [day, month, year] = dateString.split('.');
     return new Date(+year, +month - 1, +day); // month в JS от 0 до 11
   }
-
+// Добавляй возращаемый тип
   private convertToCustomer(firstName:string, lastName:string) {
-    if(!firstName || !lastName) return null as any
+    if(!firstName || !lastName) return null as any // Зачем тут any добавил?
     const customer = `${firstName} ` + `${lastName}`;
     return customer;
   }
