@@ -21,7 +21,20 @@
   background: #fff;
   border-radius: 12px;
 }
+/* 
+  Тут можно удобнее такие классы прописывать по типу
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  &__title {
+    font-size: 1.4rem;
+    font-weight: normal;
+  }
+}
 
+*/
 .header {
   display: flex;
   justify-content: space-between;

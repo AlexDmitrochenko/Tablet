@@ -1,16 +1,32 @@
 <div class="table-container">
   
   <div class="header">
+    <!-- 
+    <span class="count">{{dataSource.data.length}} total</span>  
+     Лучше название count не делать, если будешь переиспользовать, то да. Если только для данного поля
+     Пиши class="header__count"
+    Так же dataSource.data.length лучше сокращать такое или сделай как отдельную переменную dataSourceLength
+    -->
     <h2 class="header__title">Latest Orders <span class="count">{{dataSource.data.length}} total</span></h2>
     <button mat-flat-button color="primary">NEW ENTRY</button>
   </div>
-
+    <!-- 
+      mat-table кроме такой реализации советую попробовать самому реализовать таблицу,
+      Потому что не так часто используется таблицы из каких-то ui-библиотек
+      Советую попробовать через *ngFor ангуляровский и так же попробовать cdk-virtual-scroll-viewport можешь погуллить
+      Там вместо ngFor используется *cdkVirtualFor и есть небольшие заморочки с изменения данных
+      Просто будет полезно самому разобраться как работать с этим
+    -->
   <table 
   mat-table 
   [dataSource]="dataSource"
   matSort
   class="mat-elevation-z2"
   >
+    <!-- 
+      isLoading вместо обычной переменной попробуй использовать RxJs с BehaviorSubject или Subject 
+      Если что по RxJs если надо могу пару офицальных сайтов скинуть
+    -->
     <div class="loader-container" *ngIf="isLoading">
         <mat-spinner></mat-spinner>
     </div>
@@ -69,6 +85,11 @@
     <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
   </table>
 
+
+    <!-- 
+      Кроме того что перерделать таблицу советую вместо такой пагинации попробовать написать через скролл
+      Если интересно и есть доступ к web-app покажу в нашем коде
+    -->
   <mat-paginator 
     [length]="dataSource.data.length"
     [pageSize]="5"
